@@ -1,0 +1,55 @@
+La aplicación **ALERTAS LA PAZ** es la herramienta móvil oficial del **Gobierno Autónomo Municipal de La Paz (GAMLP)** desarrollada en conjunto con **Boliviana de Innovación Tecnológica Satelital (BITS)**. Está diseñada para la prevención, monitoreo y gestión de emergencias hidrometeorológicas y geodinámicas en el municipio.
+
+---
+
+### 📱 Ficha Técnica y Estado en Google Play Store
+* **Desarrollador:** Gobierno Autónomo Municipal de La Paz.
+* **Nombre de paquete / ID:** `com.bits.smat`.
+* **Calificación y reseñas:** 3.8 estrellas basadas en 29 opiniones registradas en la tienda.
+* **Descargas:** Más de 10,000 descargas (`10 k+`).
+* **Compatibilidad:** Disponible para dispositivos Android y iOS, adaptable a smartphones y otros dispositivos de la biblioteca familiar.
+* **Última actualización:** 7 de julio de 2026.
+* **Clasificación:** Para mayores de 3 años.
+* **Seguridad de datos:** En la ficha de Play Store el desarrollador declara que no se comparten ni se recopilan datos con terceros de forma no autorizada.
+
+---
+
+### 🚨 ¿Qué problemas específicos soluciona?
+1. **Alta vulnerabilidad climática y geológica:** La Paz sufre de manera recurrente por precipitaciones extremas, granizadas, desbordes de ríos, mazamorras y deslizamientos de tierra. La app aborda el riesgo a la integridad física y material de la población avisando antes y durante los eventos.
+2. **Desinformación y falta de alertas en tiempo real:** Antes, la información sobre amenazas estaba dispersa. La app centraliza avisos inmediatos emitidos desde el centro de monitoreo municipal.
+3. **Falta de canal ciudadano para reportar emergencias:** Facilita la comunicación bidireccional, permitiendo a los vecinos enviar reportes georreferenciados con fotografías desde el lugar del suceso.
+4. **Desconocimiento sobre prevención:** Soluciona la escasez de educación ciudadana ante riesgos mediante la difusión de material instructivo y preventivo.
+
+---
+
+### 🧩 Estructura Modular y Funcionalidades Integradas
+La aplicación está organizada formalmente en **cinco módulos funcionales**:
+
+* **Módulo 1: Pronóstico del Clima:**
+  * Ofrece pronósticos meteorológicos del municipio de La Paz, evaluados por técnicos y actualizados cada tres horas con información de radares y estaciones.
+* **Módulo 2: Envío de Alertas (Reportes Ciudadanos):**
+  * Permite a usuarios registrados enviar reportes georreferenciados de eventos extremos (inundación, desborde, deslizamiento o granizo).
+  * El usuario adjunta una descripción y una fotografía directa de la situación para ser validada en tiempo real por los técnicos de la Alcaldía.
+* **Módulo 3: Alertas Recibidas (Notificaciones en tiempo real):**
+  * Envía notificaciones directas a los celulares sobre variaciones climáticas drásticas, crecidas de ríos o riesgos naturales inminentes.
+* **Módulo 4: Alertas Remotas (Gestión del Centro de Crisis):**
+  * Muestra en el mapa las acciones operativas ejecutadas de forma remota por el municipio, como la activación de sirenas de emergencia o el cierre de puentes en zonas de riesgo.
+* **Módulo 5: Documentación ("Aprende con nosotros"):**
+  * Repositorio educativo con infografías, guías y videos descriptivos para enseñar a la ciudadanía a identificar amenazas hidrometeorológicas y geológicas y actuar preventivamente.
+
+---
+
+### 💡 ¿Por qué es una solución integral y destacada?
+* **Conexión directa con el SAT y el SMAT:** Está enlazada al **Sistema de Alerta Temprana (SAT)** y al **Sistema Maestro de Alerta Temprana (SMAT)**, respaldada por la **Dirección de Resiliencia Municipal (DRM)**.
+* **Monitoreo tecnológico 24/7:** La información proviene de un centro de monitoreo continuo que recibe datos de una red de sensores físicos, estaciones meteorológicas y tecnología satelital desplegada por la urbe paceña.
+* **Estándares internacionales:** El sistema se diseñó bajo los lineamientos del **Marco de Sendai** y recomendaciones de organismos como la ONU, el Banco Mundial y la OMM, trabajando cuatro pilares: conocimiento, monitoreo/alerta, comunicación y respuesta.
+* **Flexibilidad de acceso:** Admite ingreso en **modo invitado** (para consultar datos meteorológicos y alertas de lectura) y **registro de usuario** (para enviar reportes validados).
+
+---
+
+### 🔄 Lanzamiento, Actualizaciones y Retroalimentación
+* **Lanzamiento oficial:** Fue lanzada formalmente a finales de noviembre de 2024 por el GAMLP a la cabeza del alcalde Iván Arias y la Secretaría Municipal de Resiliencia y Gestión de Vulnerabilidades.
+* **Versiones y actualizaciones:** La versión publicada en la tienda cuenta con revisiones de mantenimiento (siendo una de las más recientes la del 7 de julio de 2026).
+* **Comentarios de usuarios en Play Store:** Las opiniones registradas señalan que, si bien la app es pionera y de gran utilidad, se han reportado sugerencias de mejora en la experiencia de usuario (como agilizar la transición del menú post-registro y habilitar botones de retorno en ciertas secciones internas).
+
+🗺️ Si lo deseas, puedo preparar una síntesis comparativa entre la aplicación **Alertas La Paz** y el **Atlas Integral del Riesgo** para mostrar cómo se complementan la respuesta inmediata ciudadana y la planificación urbana del municipio.

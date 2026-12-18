@@ -1,0 +1,3166 @@
+openapi: 3.1.0
+info:
+  title: Alertas Guanay — demostración
+  version: 0.1.0
+  description: API propia. Reportes privados, proyección comunitaria revisada y
+    alertas independientes. Autenticación Bearer de Supabase Auth; sin cookies
+    de sesión. Listas con limit 1..100 y cursor UUID. Rutas pendientes devuelven
+    501.
+servers:
+  - url: http://localhost:3000
+security:
+  - bearerAuth: []
+paths:
+  /v1/config:
+    get:
+      summary: Configuración pública
+      operationId: get_config
+      security: []
+      parameters: []
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: &a1
+                    type: string
+                    format: uuid
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/territories:
+    get:
+      summary: Territorios sintéticos
+      operationId: get_territories
+      security: []
+      parameters: []
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Territory"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/incident-types:
+    get:
+      summary: Catálogo configurable
+      operationId: get_incident_types
+      security: []
+      parameters: []
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/IncidentType"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/weather:
+    get:
+      summary: Último pronóstico centralizado y antigüedad
+      operationId: get_weather
+      security: []
+      parameters: []
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Weather"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/community-reports:
+    get:
+      summary: Proyecciones aprobadas visibles
+      operationId: get_community_reports
+      security: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: cursor
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: UUID exclusive; ascending order. Last item ID is next cursor.
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Publication"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/community-reports/{id}:
+    get:
+      summary: Detalle de proyección aprobada
+      operationId: get_community_reports_id_
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Publication"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/alerts:
+    get:
+      summary: Comunicaciones publicadas e histórico
+      operationId: get_alerts
+      security: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: cursor
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: UUID exclusive; ascending order. Last item ID is next cursor.
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Alert"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/alerts/{id}:
+    get:
+      summary: Comunicación e historial publicado
+      operationId: get_alerts_id_
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Alert"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/me:
+    get:
+      summary: Identidad y capacidades vigentes
+      operationId: get_me
+      security:
+        - bearerAuth: []
+      parameters: []
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/reports:
+    post:
+      summary: Recepción privada idempotente
+      operationId: post_reports
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Must equal client_report_id. Same normalized payload replays the
+            original receipt; different content returns 409.
+      responses:
+        "201":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Report"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: report.create
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/reportInput"
+  /v1/me/reports:
+    get:
+      summary: Reportes del autor
+      operationId: get_me_reports
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: cursor
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: UUID exclusive; ascending order. Last item ID is next cursor.
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Report"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: report.read_own
+      x-implemented: true
+  /v1/me/reports/{id}:
+    get:
+      summary: Detalle privado propio e historial
+      operationId: get_me_reports_id_
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Report"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: report.read_own
+      x-implemented: true
+    patch:
+      summary: Corrección privada; nueva revisión
+      operationId: patch_me_reports_id_
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Report"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: report.create
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/editInput"
+  /v1/admin/reports:
+    get:
+      summary: Cola limitada a territorios asignados
+      operationId: get_admin_reports
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: cursor
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: UUID exclusive; ascending order. Last item ID is next cursor.
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Report"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: report.read_assigned
+      x-implemented: true
+  /v1/admin/reports/{id}:
+    get:
+      summary: Detalle de revisión territorial
+      operationId: get_admin_reports_id_
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Report"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: report.read_assigned
+      x-implemented: true
+  /v1/admin/reports/{id}/review:
+    post:
+      summary: Decisión transaccional; aprobar no emite alerta
+      operationId: post_admin_reports_id_review
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: report.approve / report.reject / report.request_info
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/reviewInput"
+  /v1/admin/community-reports/{id}/withdraw:
+    post:
+      summary: Retiro público con auditoría
+      operationId: post_admin_community_reports_id_withdraw
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: community.withdraw
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/transitionInput"
+  /v1/community-reports/{id}/corroborations:
+    post:
+      summary: Aportación privada pendiente de revisión
+      operationId: post_community_reports_id_corroborations
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: report.corroborate
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/corroborationInput"
+  /v1/admin/alerts:
+    post:
+      summary: Borrador independiente
+      operationId: post_admin_alerts
+      security:
+        - bearerAuth: []
+      parameters: []
+      responses:
+        "201":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: alert.create
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/alertInput"
+  /v1/admin/alerts/{id}/publish:
+    post:
+      summary: "Alerta: publish con expected_version"
+      operationId: post_admin_alerts_id_publish
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: alert.publish
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/transitionInput"
+  /v1/admin/alerts/{id}/update:
+    post:
+      summary: "Alerta: update con expected_version"
+      operationId: post_admin_alerts_id_update
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: alert.update
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/transitionInput"
+  /v1/admin/alerts/{id}/cancel:
+    post:
+      summary: "Alerta: cancel con expected_version"
+      operationId: post_admin_alerts_id_cancel
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: alert.cancel
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/transitionInput"
+  /v1/me/inbox:
+    get:
+      summary: Bandeja persistente; after es cursor monotónico
+      operationId: get_me_inbox
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: after
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+          description: sequence exclusive; ascending persisted order
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/InboxItem"
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/me/subscriptions:
+    put:
+      summary: Reemplazo de preferencias propias
+      operationId: put_me_subscriptions
+      security:
+        - bearerAuth: []
+      parameters: []
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: subscription.manage_own
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/subscriptionInput"
+  /v1/admin/users:
+    get:
+      summary: Perfiles de demostración y asignaciones autorizadas
+      operationId: get_admin_users
+      security:
+        - bearerAuth: []
+      parameters: []
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - display_name
+                        - assignments
+                      properties:
+                        id: *a1
+                        display_name: &a2
+                          type: string
+                        assignments:
+                          type: array
+                          items:
+                            type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: user.manage
+      x-implemented: true
+  /v1/admin/users/{id}/role-assignments:
+    put:
+      summary: Reemplazo de roles en territorio; sin cambio propio
+      operationId: put_admin_users_id_role_assignments
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: role.assign
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/roleInput"
+  /v1/me/push-subscriptions:
+    post:
+      summary: Registro consentido; envío simulado
+      operationId: post_me_push_subscriptions
+      security:
+        - bearerAuth: []
+      parameters: []
+      responses:
+        "201":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/pushInput"
+  /v1/me/push-subscriptions/{id}:
+    delete:
+      summary: Eliminar destino propio
+      operationId: delete_me_push_subscriptions_id_
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Operación confirmada. Fechas UTC; visualización America/La_Paz.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - request_id
+                properties:
+                  data:
+                    type: object
+                  request_id: *a1
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: true
+  /v1/media/uploads:
+    post:
+      summary: "PENDIENTE: archivos privados, sin implementación"
+      operationId: post_media_uploads
+      security:
+        - bearerAuth: []
+      parameters: []
+      responses:
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: false
+  /v1/media/uploads/{id}/complete:
+    post:
+      summary: "PENDIENTE: finalización y validación real"
+      operationId: post_media_uploads_id_complete
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "401":
+          description: Sesión ausente o inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Permiso, territorio u origen rechazados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No encontrado o no accesible por política de privacidad
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Versión, idempotencia o unicidad en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Cuerpo supera 16 KiB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Límite de mutaciones por sesión (60/minuto, proceso local)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "501":
+          description: Capacidad pendiente; no modifica datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-permission: authenticated owner/public
+      x-implemented: false
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Error:
+      type: object
+      required:
+        - code
+        - message
+        - request_id
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+          format: uuid
+    ReportInput:
+      type: object
+      additionalProperties: false
+      required:
+        - client_report_id
+        - territory_id
+        - incident_type_id
+        - description
+        - location_reference
+      properties:
+        client_report_id:
+          type: string
+          format: uuid
+        territory_id:
+          type: string
+          format: uuid
+        incident_type_id:
+          type: string
+          format: uuid
+        description:
+          type: string
+          minLength: 10
+          maxLength: 3000
+        location_reference:
+          type: string
+          minLength: 3
+          maxLength: 300
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+    ReviewInput:
+      type: object
+      additionalProperties: false
+      required:
+        - decision
+        - reason
+        - expected_version
+      properties:
+        decision:
+          enum:
+            - approve
+            - reject
+            - request_info
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 500
+        expected_version:
+          type: integer
+          minimum: 1
+        public_content:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        public_location_reference:
+          type: string
+          minLength: 3
+          maxLength: 300
+    AlertInput:
+      type: object
+      required:
+        - territory_id
+        - title
+        - instructions
+        - severity
+        - valid_until
+      properties:
+        territory_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 5
+          maxLength: 160
+        instructions:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        severity:
+          enum:
+            - information
+            - warning
+            - danger
+        valid_until:
+          type: string
+          format: date-time
+        publication_id:
+          type: string
+          format: uuid
+    alertInput:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        territory_id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        publication_id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        title:
+          type: string
+          minLength: 5
+          maxLength: 160
+        instructions:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        severity:
+          type: string
+          enum:
+            - information
+            - warning
+            - danger
+        valid_until:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+      required:
+        - territory_id
+        - title
+        - instructions
+        - severity
+        - valid_until
+      additionalProperties: false
+    corroborationInput:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        description:
+          type: string
+          minLength: 10
+          maxLength: 1000
+        observed_at:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+      required:
+        - description
+        - observed_at
+      additionalProperties: false
+    editInput:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        description:
+          type: string
+          minLength: 10
+          maxLength: 3000
+        expected_version:
+          type: integer
+          exclusiveMinimum: 0
+          maximum: 9007199254740991
+      required:
+        - description
+        - expected_version
+      additionalProperties: false
+    pagination:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        cursor:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        after:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+      additionalProperties: false
+    reportInput:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        client_report_id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        territory_id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        incident_type_id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        description:
+          type: string
+          minLength: 10
+          maxLength: 3000
+        location_reference:
+          type: string
+          minLength: 3
+          maxLength: 300
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+      required:
+        - client_report_id
+        - territory_id
+        - incident_type_id
+        - description
+        - location_reference
+      additionalProperties: false
+    reviewInput:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+            - approve
+            - reject
+            - request_info
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 500
+        expected_version:
+          type: integer
+          exclusiveMinimum: 0
+          maximum: 9007199254740991
+        public_content:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        public_location_reference:
+          type: string
+          minLength: 3
+          maxLength: 300
+      required:
+        - decision
+        - reason
+        - expected_version
+      additionalProperties: false
+    roleInput:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        territory_id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        roles:
+          maxItems: 4
+          type: array
+          items:
+            type: string
+            enum:
+              - citizen
+              - reviewer
+              - publisher
+              - administrator
+      required:
+        - territory_id
+        - roles
+      additionalProperties: false
+    subscriptionInput:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        subscriptions:
+          maxItems: 20
+          type: array
+          items:
+            type: object
+            properties:
+              territory_id:
+                type: string
+                format: uuid
+                pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+              community:
+                type: boolean
+              alerts:
+                type: boolean
+            required:
+              - territory_id
+              - community
+              - alerts
+            additionalProperties: false
+      required:
+        - subscriptions
+      additionalProperties: false
+    transitionInput:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        expected_version:
+          type: integer
+          exclusiveMinimum: 0
+          maximum: 9007199254740991
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 500
+        title:
+          type: string
+          minLength: 5
+          maxLength: 160
+        instructions:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        valid_until:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+      required:
+        - expected_version
+        - reason
+      additionalProperties: false
+    pushInput:
+      type: object
+      additionalProperties: false
+      required:
+        - subscription
+      properties:
+        subscription:
+          type: object
+          required:
+            - endpoint
+            - keys
+          properties:
+            endpoint:
+              type: string
+              format: uri
+              pattern: ^https://
+            keys:
+              type: object
+              required:
+                - p256dh
+                - auth
+              properties:
+                p256dh:
+                  type: string
+                  maxLength: 300
+                auth:
+                  type: string
+                  maxLength: 100
+    Publication:
+      type: object
+      required:
+        - id
+        - territory_id
+        - reviewed_version
+        - public_content
+        - public_location_reference
+        - reviewed_at
+        - version
+        - label
+      properties:
+        id: *a1
+        territory_id: *a1
+        reviewed_version: &a3
+          type: integer
+          minimum: 1
+        public_content: *a2
+        public_location_reference: *a2
+        reviewed_at: &a4
+          type: string
+          format: date-time
+        version: *a3
+        label: *a2
+    Report:
+      type: object
+      required:
+        - id
+        - territory_id
+        - description
+        - location_reference
+        - status
+        - version
+        - created_at
+      properties:
+        id: *a1
+        author_id: *a1
+        territory_id: *a1
+        incident_type_id: *a1
+        description: *a2
+        location_reference: *a2
+        status:
+          enum:
+            - received
+            - under_review
+            - needs_info
+            - approved
+            - rejected
+            - closed
+        version: *a3
+        created_at: *a4
+        history:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - report_id
+              - status
+              - version
+              - reason
+              - created_at
+            properties:
+              id: *a1
+              report_id: *a1
+              status: *a2
+              version: *a3
+              reason:
+                type:
+                  - string
+                  - "null"
+              created_at: *a4
+    Alert:
+      type: object
+      required:
+        - id
+        - territory_id
+        - publication_id
+        - title
+        - instructions
+        - severity
+        - valid_until
+        - state
+        - version
+        - issuer
+        - created_at
+        - history
+      properties:
+        id: *a1
+        territory_id: *a1
+        publication_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        title: *a2
+        instructions: *a2
+        severity:
+          enum:
+            - information
+            - warning
+            - danger
+        valid_until: *a4
+        state:
+          enum:
+            - published
+            - cancelled
+        version: *a3
+        issuer: *a2
+        created_at: *a4
+        history:
+          type: array
+          items:
+            type: object
+            required:
+              - version
+              - snapshot
+              - reason
+              - created_at
+            properties:
+              version: *a3
+              snapshot:
+                type: object
+              reason: *a2
+              created_at: *a4
+    InboxItem:
+      type: object
+      required:
+        - id
+        - sequence
+        - kind
+        - entity_id
+        - version
+        - created_at
+      properties:
+        id: *a1
+        sequence:
+          type: integer
+          minimum: 1
+        kind: *a2
+        entity_id: *a1
+        version: *a3
+        created_at: *a4
+    Territory:
+      type: object
+      required:
+        - id
+        - name
+        - demonstration
+      properties:
+        id: *a1
+        name: *a2
+        demonstration:
+          const: true
+    IncidentType:
+      type: object
+      required:
+        - id
+        - code
+        - name
+        - enabled
+      properties:
+        id: *a1
+        code: *a2
+        name: *a2
+        enabled:
+          type: boolean
+    Weather:
+      type: object
+      required:
+        - status
+      properties:
+        status: *a2
+        provider: *a2
+        demonstration:
+          type: boolean
+        fetched_at: *a4
+        valid_at: *a4
+        age_seconds:
+          type: integer
+          minimum: 0
+        stale:
+          type: boolean
+        payload:
+          type: object
+          required:
+            - source
+            - kind
+            - issued_at
+            - requested_point
+            - grid_point
+            - units
+            - hourly
+            - daily
+          properties:
+            source: *a2
+            kind:
+              const: modeled_forecast
+            issued_at:
+              type: "null"
+            requested_point:
+              type: object
+              required:
+                - latitude
+                - longitude
+              properties:
+                latitude:
+                  type: number
+                longitude:
+                  type: number
+            grid_point:
+              type: object
+              required:
+                - latitude
+                - longitude
+              properties:
+                latitude:
+                  type: number
+                longitude:
+                  type: number
+            units:
+              type: object
+              additionalProperties: *a2
+            hourly:
+              type: object
+              additionalProperties:
+                type: array
+                items:
+                  type:
+                    - number
+                    - string
+                    - "null"
+            daily:
+              type: object
+              additionalProperties:
+                type: array
+                items:
+                  type:
+                    - number
+                    - string
+                    - "null"

@@ -1,0 +1,28 @@
+{
+  "category": "icon",
+  "file": "public\\icons\\hidrometeorologico.png",
+  "reviewer": "Codex",
+  "checks": {
+    "style": true,
+    "color": true,
+    "material_light": true,
+    "secondary_depth": true,
+    "palette_discipline": true,
+    "artifacts": true,
+    "centering": true,
+    "small_size": true,
+    "category_fit": true
+  },
+  "evidence": {
+    "style": "Icono ilustrativo compacto con nube, gotas y ondas.",
+    "color": "Nube blanca a gris claro con borde negro; azul para lluvia y agua; verde no forzado.",
+    "material_light": "PNG RGBA con fondo transparente real.",
+    "secondary_depth": "Degradado blanco-gris sutil en el interior de la nube.",
+    "palette_discipline": "Paleta reducida y vinculada al concepto hidrometeorológico.",
+    "artifacts": "Sin patrón de fondo, texto, artefactos visibles ni recortes.",
+    "centering": "Composición centrada con margen transparente suficiente.",
+    "small_size": "Inspeccionado en 64 px y 32 px sobre fondos claros y oscuros.",
+    "category_fit": "Comunica nube, lluvia y agua sin insinuar umbrales, lugares o infraestructura locales."
+  },
+  "note": "Una revisión visual individual. El perfil no es una marca aprobada institucionalmente."
+}

@@ -1,0 +1,8 @@
+insert into app.territories(id,name,point) values('10000000-0000-4000-8000-000000000001','Guanay · zona A (Demostración)',extensions.st_setsrid(extensions.st_makepoint(-67.88332,-15.49756),4326)),('10000000-0000-4000-8000-000000000002','Zona B sintética (Demostración)',null);
+insert into app.incident_types(id,code,name) values('20000000-0000-4000-8000-000000000001','flood','Inundación'),('20000000-0000-4000-8000-000000000002','river','Crecida / desborde'),('20000000-0000-4000-8000-000000000003','rain','Lluvia intensa'),('20000000-0000-4000-8000-000000000004','landslide','Deslizamiento'),('20000000-0000-4000-8000-000000000005','other','Otro incidente');
+insert into app.roles values('citizen'),('reviewer'),('publisher'),('administrator');
+insert into app.permissions select unnest(array['report.create','report.read_own','report.corroborate','community.read','subscription.manage_own','report.read_assigned','report.request_info','report.approve','report.reject','community.withdraw','alert.create','alert.publish','alert.update','alert.cancel','user.manage','role.assign','territory.manage','incident_type.manage']);
+insert into app.role_permissions select 'citizen',unnest(array['report.create','report.read_own','report.corroborate','community.read','subscription.manage_own']);
+insert into app.role_permissions select 'reviewer',unnest(array['report.read_assigned','report.request_info','report.approve','report.reject','community.withdraw']);
+insert into app.role_permissions select 'publisher',unnest(array['alert.create','alert.publish','alert.update','alert.cancel']);
+insert into app.role_permissions select 'administrator',unnest(array['user.manage','role.assign','territory.manage','incident_type.manage']);

@@ -1,0 +1,67 @@
+{
+  "status": "REQUIERE_CORRECCIÓN",
+  "category": "icon",
+  "file": "public\\icons\\geodinamico.png",
+  "checks": {
+    "valid_png": true,
+    "square_canvas": true,
+    "alpha_channel": true,
+    "nonempty_artwork": true,
+    "transparent_corners": true
+  },
+  "advisories": {
+    "observed_geometry": true
+  },
+  "warnings": [],
+  "reasons": [
+    "Mandatory visual review pending"
+  ],
+  "measurements": {
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_bounds": [
+      92,
+      172,
+      931,
+      851
+    ],
+    "normalized_bounds": [
+      0.0898,
+      0.168,
+      0.9092,
+      0.8311
+    ],
+    "corner_alpha_max": 0,
+    "visible_sample_fraction": 0.3729,
+    "warm_accent_sample_count": 1395,
+    "warm_accent_sample_fraction": 0.228352,
+    "dominant_quantized_rgb": [
+      {
+        "rgb_bin": "#106010",
+        "sample_fraction": 0.081
+      },
+      {
+        "rgb_bin": "#603020",
+        "sample_fraction": 0.0756
+      },
+      {
+        "rgb_bin": "#005010",
+        "sample_fraction": 0.0602
+      },
+      {
+        "rgb_bin": "#309020",
+        "sample_fraction": 0.0579
+      },
+      {
+        "rgb_bin": "#503010",
+        "sample_fraction": 0.0506
+      },
+      {
+        "rgb_bin": "#207010",
+        "sample_fraction": 0.0417
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "status": "REQUIERE_CORRECCIÓN",
+  "category": "icon",
+  "file": "public\\icons\\hidrometeorologico.png",
+  "checks": {
+    "valid_png": true,
+    "square_canvas": true,
+    "alpha_channel": true,
+    "nonempty_artwork": true,
+    "transparent_corners": true
+  },
+  "advisories": {
+    "observed_geometry": true
+  },
+  "warnings": [],
+  "reasons": [
+    "Mandatory visual review pending"
+  ],
+  "measurements": {
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_bounds": [
+      120,
+      63,
+      1118,
+      1199
+    ],
+    "normalized_bounds": [
+      0.0957,
+      0.0502,
+      0.8915,
+      0.9561
+    ],
+    "corner_alpha_max": 0,
+    "visible_sample_fraction": 0.377,
+    "warm_accent_sample_count": 0,
+    "warm_accent_sample_fraction": 0.0,
+    "dominant_quantized_rgb": [
+      {
+        "rgb_bin": "#0060F0",
+        "sample_fraction": 0.2006
+      },
+      {
+        "rgb_bin": "#F0F0F0",
+        "sample_fraction": 0.1808
+      },
+      {
+        "rgb_bin": "#E0E0E0",
+        "sample_fraction": 0.1153
+      },
+      {
+        "rgb_bin": "#000000",
+        "sample_fraction": 0.0921
+      },
+      {
+        "rgb_bin": "#D0D0E0",
+        "sample_fraction": 0.0719
+      },
+      {
+        "rgb_bin": "#C0C0D0",
+        "sample_fraction": 0.063
+      }
+    ]
+  }
+}

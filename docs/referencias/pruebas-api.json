@@ -1,0 +1,198 @@
+{
+  "researched_on": "2026-12-16",
+  "scope": "Pruebas de acceso público y forma básica de respuesta; no certificación de cobertura ni de exactitud",
+  "geocoding": {
+    "request": "https://geocoding-api.open-meteo.com/v1/search?name=Guanay&count=5&language=es&format=json&countryCode=BO",
+    "result": {
+      "results": [
+        {
+          "id": 3915436,
+          "name": "Guanay",
+          "latitude": -15.49756,
+          "longitude": -67.88332,
+          "elevation": 477,
+          "feature_code": "PPLA3",
+          "country_code": "BO",
+          "admin1_id": 3911924,
+          "admin2_id": 3911853,
+          "timezone": "America/La_Paz",
+          "country_id": 3923057,
+          "country": "Bolivia",
+          "admin1": "Departamento de La Paz",
+          "admin2": "Larecaja"
+        },
+        {
+          "id": 3915437,
+          "name": "Guanay",
+          "latitude": -12.51667,
+          "longitude": -66.83333,
+          "elevation": 164,
+          "feature_code": "PPL",
+          "country_code": "BO",
+          "admin1_id": 3923172,
+          "timezone": "America/La_Paz",
+          "country_id": 3923057,
+          "country": "Bolivia",
+          "admin1": "Departamento del Beni"
+        },
+        {
+          "id": 3915438,
+          "name": "Guanay",
+          "latitude": -12.15,
+          "longitude": -66.26667,
+          "elevation": 158,
+          "feature_code": "PPL",
+          "country_code": "BO",
+          "admin1_id": 3923172,
+          "timezone": "America/La_Paz",
+          "country_id": 3923057,
+          "country": "Bolivia",
+          "admin1": "Departamento del Beni"
+        },
+        {
+          "id": 6618945,
+          "name": "Guanay A",
+          "latitude": -17.33113,
+          "longitude": -65.22934,
+          "elevation": 893,
+          "feature_code": "PPL",
+          "country_code": "BO",
+          "admin1_id": 3919966,
+          "timezone": "America/La_Paz",
+          "country_id": 3923057,
+          "country": "Bolivia",
+          "admin1": "Departamento de Cochabamba"
+        }
+      ],
+      "generationtime_ms": 0.11277199
+    },
+    "selected_candidate_id": 3915436,
+    "caveat": "Punto de localidad, no polígono ni centro validado de todo el municipio"
+  },
+  "forecast": {
+    "request": "https://api.open-meteo.com/v1/forecast?latitude=-15.49756&longitude=-67.88332&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m&hourly=precipitation,precipitation_probability,temperature_2m&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&timezone=America%2FLa_Paz&forecast_days=7",
+    "returned_latitude": -15.500878,
+    "returned_longitude": -67.92294,
+    "timezone": "America/La_Paz",
+    "current_time": "2026-12-16T19:00",
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "°C",
+      "relative_humidity_2m": "%",
+      "precipitation": "mm",
+      "weather_code": "wmo code",
+      "wind_speed_10m": "km/h",
+      "wind_direction_10m": "°"
+    },
+    "hourly_samples": 168,
+    "daily_samples": 7,
+    "note": "Valores modelados; prueba de contrato, no alerta oficial"
+  },
+  "wis2_collections": {
+    "request": "https://wis.senamhi.gob.bo/oapi/collections?f=json",
+    "result": [
+      {
+        "id": "discovery-metadata",
+        "title": "Discovery metadata"
+      },
+      {
+        "id": "stations",
+        "title": "Stations"
+      },
+      {
+        "id": "urn:wmo:md:bo-senamhi:51lca7",
+        "title": "Observations in json format for urn:wmo:md:bo-senamhi:51lca7"
+      },
+      {
+        "id": "messages",
+        "title": "Data notifications"
+      }
+    ]
+  },
+  "wis2_station_query": {
+    "request": "https://wis.senamhi.gob.bo/oapi/collections/stations/items?f=json&bbox=-69,-17,-66,-14&limit=100",
+    "result": {
+      "numberMatched": 7,
+      "numberReturned": 7,
+      "returned_features": 7,
+      "stations": [
+        {
+          "id": "0-68-0-208618211865",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -67.72282,
+              -16.193451,
+              1860
+            ]
+          }
+        },
+        {
+          "id": "0-68-0-200310111860",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -67.54277,
+              -14.434509,
+              239
+            ]
+          }
+        },
+        {
+          "id": "0-68-0-207003811866",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -67.299618,
+              -15.56095,
+              486
+            ]
+          }
+        },
+        {
+          "id": "0-68-0-205833411858",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -68.082733,
+              -15.594322,
+              1077
+            ]
+          }
+        },
+        {
+          "id": "0-68-0-207003811856",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -66.976001,
+              -15.792097,
+              1512
+            ]
+          }
+        },
+        {
+          "id": "0-68-0-205822011867",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -67.958837,
+              -15.432464,
+              504
+            ]
+          }
+        }
+      ]
+    },
+    "caveat": "Rectángulo regional amplio; se guardan seis geometrías de ejemplo de siete resultados. No confirma estaciones dentro de Guanay, variables hidrológicas ni actualización."
+  },
+  "not_tested": [
+    "Serie observada útil para Guanay",
+    "Idoneidad hidrológica Flood/GloFAS",
+    "SDK FCM y APNs en dispositivo",
+    "Acceso a API original",
+    "Sensores locales",
+    "Disponibilidad continua y carga"
+  ]
+}

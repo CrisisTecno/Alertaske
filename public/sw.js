@@ -1,0 +1,7 @@
+const CACHE='guanay-shell-v2';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/offline.html','/offline.js','/icon.svg','/manifest.webmanifest'])));self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==self.location.origin||e.request.method!=='GET')return;if(u.pathname.startsWith('/v1/')||u.pathname.startsWith('/admin')||u.pathname.startsWith('/perfil')||u.pathname.startsWith('/mis-reportes'))return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('/offline.html')));return;}if(u.pathname.startsWith('/_next/static/')||['/icon.svg','/manifest.webmanifest','/offline.js'].includes(u.pathname))e.respondWith(caches.open(CACHE).then(async c=>{try{const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r;}catch(error){const old=await c.match(e.request);if(old)return old;throw error;}}));});
+self.addEventListener('push',e=>{if(!e.data)return;const d=e.data.json();e.waitUntil(self.registration.showNotification('Alertas Guanay · Demostración',{body:d.body||'Consulta tu bandeja para ver novedades',icon:'/icon.svg',data:{url:'/bandeja'}}));});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.openWindow('/bandeja'));});
+
